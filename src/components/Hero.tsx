@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "./ui/Button";
 import { CheckCircle2, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,9 +42,11 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-5 justify-center lg:justify-start">
-              <Button size="lg" className="h-16 px-10 text-lg w-full sm:w-auto shadow-2xl shadow-brand-primary/20 bg-brand-primary hover:bg-brand-primary/90 rounded-2xl font-bold">
-                Book Free Consultation
-              </Button>
+              <Link href="https://calendly.com/victorymindset/strategy?month=2026-01" target="_blank" className="w-full sm:w-auto">
+                <Button size="lg" className="h-16 px-10 text-lg w-full shadow-2xl shadow-brand-primary/20 bg-brand-primary hover:bg-brand-primary/90 rounded-2xl font-bold">
+                  Book Free Consultation
+                </Button>
+              </Link>
               <Button size="lg" variant="outline" className="h-16 px-10 text-lg w-full sm:w-auto border-2 border-brand-secondary/10 text-brand-secondary hover:bg-brand-secondary/5 rounded-2xl font-semibold">
                 Explore Services
               </Button>

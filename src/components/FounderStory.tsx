@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Button } from "./ui/Button";
 import { motion } from "framer-motion";
 import { CheckCircle2, Heart, Award } from "lucide-react";
@@ -89,9 +90,11 @@ export default function FounderStory() {
             </div>
 
             <div className="pt-4">
-              <Button size="lg" className="px-8 shadow-xl shadow-brand-primary/10 hover:shadow-brand-primary/25">
-                Start Your Journey
-              </Button>
+              <Link href="https://calendly.com/victorymindset/strategy?month=2026-01" target="_blank">
+                <Button size="lg" className="px-8 shadow-xl shadow-brand-primary/10 hover:shadow-brand-primary/25">
+                  Start Your Journey
+                </Button>
+              </Link>
             </div>
 
           </motion.div>

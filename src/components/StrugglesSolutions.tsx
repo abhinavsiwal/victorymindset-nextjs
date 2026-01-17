@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Button } from "./ui/Button";
 import { motion } from "framer-motion";
 import { Brain, BatteryWarning, ShieldAlert, Repeat, ArrowRight } from "lucide-react";
@@ -94,9 +95,11 @@ export default function StrugglesSolutions() {
               At Victory Mindset, we use advanced hypnotherapy and resilience coaching to bridge the gap between where you are and where you deserve to be—helping you reclaim your mind and your life.
             </p>
 
-            <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-xl shadow-brand-primary/20 hover:shadow-brand-primary/30 group">
-               Book Free Consultation <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <Link href="https://calendly.com/victorymindset/strategy?month=2026-01" target="_blank">
+              <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-xl shadow-brand-primary/20 hover:shadow-brand-primary/30 group">
+                 Book Free Consultation <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
         </motion.div>
 
       </div>

@@ -139,9 +139,11 @@ export default function Header() {
           {/* CTA & Mobile Toggle */}
           <div className="flex items-center gap-3 z-20">
             <div className="hidden md:block">
-              <Button size={isScrolled ? "sm" : "md"} variant="primary" className="rounded-full shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/50 hover:scale-105 transition-all duration-300 bg-gradient-to-r from-brand-primary to-brand-accent border-0">
-                Book Consultation
-              </Button>
+              <Link href="https://calendly.com/victorymindset/strategy?month=2026-01" target="_blank">
+                <Button size={isScrolled ? "sm" : "md"} variant="primary" className="rounded-full shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/50 hover:scale-105 transition-all duration-300 bg-gradient-to-r from-brand-primary to-brand-accent border-0">
+                  Book Consultation
+                </Button>
+              </Link>
             </div>
             
             <button
@@ -220,9 +222,11 @@ export default function Header() {
 
             {/* Mobile Footer CTA */}
             <div className="p-6 pb-10">
-               <Button fullWidth size="lg" className="h-14 text-lg rounded-[2rem] shadow-xl shadow-brand-primary/20 bg-gradient-to-r from-brand-primary to-brand-accent border-0">
-                  Book Free Consultation
-               </Button>
+               <Link href="https://calendly.com/victorymindset/strategy?month=2026-01" target="_blank" onClick={() => setIsMobileMenuOpen(false)}>
+                 <Button fullWidth size="lg" className="h-14 text-lg rounded-[2rem] shadow-xl shadow-brand-primary/20 bg-gradient-to-r from-brand-primary to-brand-accent border-0">
+                    Book Free Consultation
+                 </Button>
+               </Link>
                
                <div className="mt-6 text-center text-xs text-text-muted/60 uppercase tracking-widest">
                   Transform Your Mind. Reclaim Your Life.
