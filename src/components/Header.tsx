@@ -158,60 +158,78 @@ export default function Header() {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/20 backdrop-blur-sm z-50 md:hidden"
-            />
-            
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white/95 backdrop-blur-2xl z-50 shadow-2xl p-6 flex flex-col md:hidden border-l border-white/50"
-            >
-              <div className="flex items-center justify-between mb-8 pb-4 border-b border-border-subtle">
-                <div>
-                   <span className="text-xl font-bold bg-gradient-to-r from-brand-secondary to-brand-primary bg-clip-text text-transparent">Menu</span>
-                </div>
-                <button
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex flex-col bg-white/60 backdrop-blur-[50px] md:hidden"
+          >
+             {/* Decorative Background Blobs */}
+             <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+                <div className="absolute top-[-20%] left-[-20%] w-[50vh] h-[50vh] bg-brand-primary/20 rounded-full blur-[100px]" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40vh] h-[40vh] bg-brand-accent/20 rounded-full blur-[80px]" />
+             </div>
+
+            {/* Mobile Header */}
+            <div className="flex items-center justify-between p-6">
+               <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3">
+                  <div className="relative w-10 h-10 overflow-hidden rounded-full shadow-lg shadow-brand-primary/20">
+                     <Image src="/logo.avif" alt="Victory Mindset" fill className="object-cover" />
+                  </div>
+                  <span className="text-lg font-extrabold tracking-tight text-brand-secondary">
+                    Victory Mindset
+                  </span>
+               </Link>
+               
+               <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-2 text-text-muted hover:text-brand-primary transition-colors bg-gray-100 rounded-full"
-                  aria-label="Close Menu"
+                  className="p-3 rounded-full bg-white/50 border border-white hover:bg-white transition-colors shadow-sm"
                 >
-                  <X size={20} />
-                </button>
-              </div>
+                  <X size={24} className="text-brand-secondary" />
+               </button>
+            </div>
 
-              <div className="flex-1 overflow-y-auto space-y-6">
-                <MobileSection title="About">
-                  <MobileLink href="/about-anthony">About Anthony</MobileLink>
-                  <MobileLink href="/about-michelle">About Michelle</MobileLink>
-                </MobileSection>
-                
-                <MobileSection title="Services">
-                  <MobileLink href="/anthony-services">Anthony's Services</MobileLink>
-                  <MobileLink href="https://www.michellem-k.com" target="_blank">Michelle's Services</MobileLink>
-                </MobileSection>
+            {/* Mobile Nav Links */}
+            <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+               <div className="space-y-4">
+                  {/* About Accordion */}
+                  <MobileAccordion 
+                    title="About" 
+                    items={[
+                      { href: "/about-anthony", label: "About Anthony" },
+                      { href: "/about-michelle", label: "About Michelle" }
+                    ]} 
+                    closeMenu={() => setIsMobileMenuOpen(false)}
+                  />
 
-                <div className="flex flex-col gap-4">
-                  <MobileLink href="/faqs">FAQs</MobileLink>
-                  <MobileLink href="/contact">Contact</MobileLink>
-                  <MobileLink href="https://www.bonfire.com/store/victory-mindset/" target="_blank">Shop</MobileLink>
-                </div>
-              </div>
+                  {/* Services Accordion */}
+                  <MobileAccordion 
+                    title="Services" 
+                    items={[
+                      { href: "/anthony-services", label: "Anthony's Services" },
+                      { href: "https://www.michellem-k.com", label: "Michelle's Services", target: "_blank" }
+                    ]} 
+                    closeMenu={() => setIsMobileMenuOpen(false)}
+                  />
+                  
+                  <MobileNavLink href="/faqs" onClick={() => setIsMobileMenuOpen(false)}>FAQs</MobileNavLink>
+                  <MobileNavLink href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</MobileNavLink>
+                  <MobileNavLink href="https://www.bonfire.com/store/victory-mindset/" target="_blank" onClick={() => setIsMobileMenuOpen(false)}>Shop</MobileNavLink>
+               </div>
+            </div>
 
-              <div className="mt-8 pt-6 border-t border-border-subtle">
-                 <Button fullWidth size="lg" className="rounded-2xl bg-gradient-to-r from-brand-primary to-brand-accent shadow-xl shadow-brand-primary/20">
+            {/* Mobile Footer CTA */}
+            <div className="p-6 pb-10">
+               <Button fullWidth size="lg" className="h-14 text-lg rounded-[2rem] shadow-xl shadow-brand-primary/20 bg-gradient-to-r from-brand-primary to-brand-accent border-0">
                   Book Free Consultation
-                </Button>
-              </div>
-            </motion.div>
-          </>
+               </Button>
+               
+               <div className="mt-6 text-center text-xs text-text-muted/60 uppercase tracking-widest">
+                  Transform Your Mind. Reclaim Your Life.
+               </div>
+            </div>
+
+          </motion.div>
         )}
       </AnimatePresence>
     </>
@@ -241,21 +259,62 @@ function DropdownLink({ href, title, subtitle, target }: { href: string; title: 
   );
 }
 
-function MobileSection({ title, children }: { title: string; children: React.ReactNode }) {
+function MobileNavLink({ href, children, onClick, target }: { href: string, children: React.ReactNode, onClick: () => void, target?: string }) {
   return (
-    <div className="space-y-3">
-      <h4 className="text-xs text-brand-primary font-bold uppercase tracking-widest opacity-80 pl-2">{title}</h4>
-      <div className="space-y-1">
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <Link 
+        href={href} 
+        target={target}
+        onClick={onClick}
+        className="block text-2xl font-bold text-brand-secondary hover:text-brand-primary transition-colors py-2"
+      >
         {children}
-      </div>
-    </div>
-  );
+      </Link>
+    </motion.div>
+  )
 }
 
-function MobileLink({ href, children, target }: { href: string; children: React.ReactNode; target?: string }) {
+function MobileAccordion({ title, items, closeMenu }: { title: string, items: { href: string, label: string, target?: string }[], closeMenu: () => void }) {
+  const [isOpen, setIsOpen] = React.useState(false);
+
   return (
-    <Link href={href} target={target} className="text-base font-semibold text-text-main hover:text-brand-primary hover:bg-brand-primary/5 rounded-lg px-3 py-2 transition-all block">
-      {children}
-    </Link>
+    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
+      <button 
+        onClick={() => setIsOpen(!isOpen)} 
+        className="flex items-center justify-between w-full text-2xl font-bold text-brand-secondary hover:text-brand-primary transition-colors py-2"
+      >
+        {title}
+        <ChevronDown size={20} className={cn("transition-transform duration-300", isOpen ? "rotate-180 text-brand-primary" : "text-brand-secondary/50")} />
+      </button>
+      
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="pl-4 border-l-2 border-brand-primary/10 ml-2 my-2 space-y-2">
+              {items.map((item, idx) => (
+                <Link 
+                  key={idx}
+                  href={item.href}
+                  target={item.target}
+                  onClick={closeMenu}
+                  className="block text-lg font-medium text-text-muted hover:text-brand-primary py-2"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
