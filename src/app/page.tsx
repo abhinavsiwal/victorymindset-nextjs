@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import FounderStory from "@/components/FounderStory";
 import AnthonyMessage from "@/components/AnthonyMessage";
+import HowWeHelp from "@/components/HowWeHelp";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <FounderStory />
       <AnthonyMessage />
+      <HowWeHelp />
       
       {/* Spacer for scroll testing */}
       <div className="h-[50vh] bg-white flex items-center justify-center">
